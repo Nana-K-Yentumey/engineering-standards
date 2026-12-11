@@ -36,7 +36,9 @@ GitHub Actions and Terraform.
 
 The repository root is the skill folder, so either package it or clone it.
 
-For the Claude apps, build a `.skill` package and upload it as a custom skill:
+For the Claude apps, download `engineering-standards.skill` from the
+[latest release](https://github.com/Nana-K-Yentumey/engineering-standards/releases/latest) and
+upload it as a custom skill. To build the package yourself instead:
 
 ```bash
 git clone https://github.com/Nana-K-Yentumey/engineering-standards.git
@@ -72,6 +74,25 @@ uvx ruff@0.17.7 check scripts && uvx ruff@0.17.7 format --check scripts
 ```
 
 CI runs Ruff, and the tests on Python 3.9 and 3.13, for every push and pull request.
+
+## Releasing
+
+Pushing a SemVer tag runs CI, then builds `engineering-standards.skill` with the `git archive`
+command above and attaches it, with a SHA-256 checksum, to a GitHub Release with generated notes.
+A tag with a suffix, such as `v1.1.0-rc.1`, becomes a pre-release.
+
+```bash
+git switch main && git pull --ff-only
+git tag -a v1.0.0 -m "v1.0.0"
+git push origin v1.0.0
+```
+
+Download counts for each release asset:
+
+```bash
+gh api repos/Nana-K-Yentumey/engineering-standards/releases \
+  --jq '.[] | .tag_name as $t | .assets[] | "\($t)  \(.name)  \(.download_count)"'
+```
 
 ## How it works
 
