@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/
+
+# Local configuration
+.env
+
+# Packaged skill: build it with git archive (see README)
+*.skill
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
