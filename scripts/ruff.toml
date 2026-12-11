@@ -1,0 +1,14 @@
+# Formatter and linter settings for the skill's own scripts: ruff format && ruff check
+line-length = 120
+target-version = "py39"
+
+[lint]
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "PL", "C90", "S"]
+# Subprocess calls run fixed git/gh commands, never shell strings; magic values are message limits.
+ignore = ["S603", "S607", "S404", "PLR2004", "PLR0911", "PLR0912", "PLR0915"]
+
+[lint.mccabe]
+max-complexity = 10
+
+[lint.pylint]
+max-args = 4
