@@ -1,0 +1,39 @@
+# TEMPLATE: Keep the entries for the ecosystems this repository uses, then delete TEMPLATE comments.
+# Commit prefixes produce Conventional Commits such as "chore(deps): bump ..." and "ci(deps): bump ...".
+version: 2
+updates:
+  # TEMPLATE: Application dependencies. Use one of: maven, gradle, uv, pip, npm.
+  - package-ecosystem: "maven"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 3 # wait a few days after a release before proposing it (version updates only)
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
+
+  # GitHub Actions used by the workflows (keeps SHA pins and their version comments current)
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "ci"
+      include: "scope"
+    groups:
+      actions:
+        patterns: ["*"]
+
+  # TEMPLATE: Only if the repository has a Dockerfile.
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "build"
+      include: "scope"

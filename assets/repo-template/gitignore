@@ -1,0 +1,61 @@
+# Baseline ignore rules. Combine with the language templates from https://github.com/github/gitignore
+# and keep only the sections relevant to this repository.
+
+# Secrets and local configuration (commit .env.example instead)
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Operating systems
+.DS_Store
+Thumbs.db
+
+# Editors and IDEs (share .vscode/extensions.json deliberately if useful)
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+*.swp
+
+# Logs, coverage and reports
+*.log
+logs/
+coverage/
+htmlcov/
+.coverage
+
+# Java: Maven and Gradle
+target/
+build/
+.gradle/
+*.class
+!gradle/wrapper/gradle-wrapper.jar
+!.mvn/wrapper/maven-wrapper.jar
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+
+# Node
+node_modules/
+.next/
+.turbo/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+crash.log

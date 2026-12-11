@@ -1,0 +1,32 @@
+# Recommended git settings (see references/git-workflow.md section 16 for the reason behind each).
+# Review before use, then include it from ~/.gitconfig:
+#   [include]
+#       path = /absolute/path/to/gitconfig.recommended
+# Needs Git 2.38 or newer for every setting to take effect.
+
+[init]
+	defaultBranch = main
+[pull]
+	ff = only
+[push]
+	autoSetupRemote = true
+[fetch]
+	prune = true
+[rebase]
+	autoStash = true
+	updateRefs = true
+[rerere]
+	enabled = true
+[merge]
+	conflictStyle = zdiff3
+[diff]
+	algorithm = histogram
+	colorMoved = default
+[commit]
+	verbose = true
+[branch]
+	sort = -committerdate
+[tag]
+	sort = version:refname
+[help]
+	autocorrect = prompt

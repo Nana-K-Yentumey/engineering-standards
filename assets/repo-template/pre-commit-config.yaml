@@ -1,0 +1,45 @@
+# Git hooks run by https://pre-commit.com. Install once per clone with: pre-commit install
+# Hook revisions are frozen to commit SHAs (snapshot: December 2026). Refresh with: pre-commit autoupdate --freeze
+# TEMPLATE: Keep the sections that match this repository, then delete TEMPLATE comments.
+default_install_hook_types: [pre-commit, commit-msg]
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c # frozen: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: mixed-line-ending
+        args: ["--fix=lf"]
+      - id: check-yaml
+      - id: check-json
+      - id: check-toml
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: ["--maxkb=1024"]
+      - id: detect-private-key
+      - id: no-commit-to-branch
+        args: ["--branch", "main"]
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: 83d9cd684c87d95d656c1458ef04895a7f1cbd8e # frozen: v8.30.1
+    hooks:
+      - id: gitleaks
+
+  # TEMPLATE: Python projects only.
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: 38633d9dcfcefeec97cfd6ca7d3466f08dd696d4 # frozen: v0.17.7
+    hooks:
+      - id: ruff-check
+        args: ["--fix"]
+      - id: ruff-format
+
+  # Conventional Commit messages. Copy scripts/check_commit_msg.py from the engineering-standards
+  # skill to tools/check_commit_msg.py (standard library only, no dependencies).
+  - repo: local
+    hooks:
+      - id: conventional-commit-message
+        name: Conventional Commit message
+        entry: python3 tools/check_commit_msg.py
+        language: system
+        stages: [commit-msg]

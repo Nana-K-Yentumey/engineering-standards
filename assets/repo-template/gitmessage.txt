@@ -1,0 +1,13 @@
+
+# <type>(<scope>)<!>: <description>
+# |<------ about 50 characters is ideal, 72 is the maximum ------>|
+#
+# Types: feat fix docs style refactor perf test build ci chore revert
+# Description: imperative mood ("add", not "added"), lowercase, no full stop.
+#
+# Body, wrapped at 72 columns: what changed and why, not how.
+#
+# Footers: Closes #123 | Refs #45 | BREAKING CHANGE: what breaks and how to migrate
+#
+# Install: copy to ~/.gitmessage.txt and run
+#   git config --global commit.template ~/.gitmessage.txt

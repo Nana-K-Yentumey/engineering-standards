@@ -1,0 +1,5 @@
+# TEMPLATE: For team repositories. Replace {{OWNER_OR_TEAM}} with a GitHub username or org/team, then delete this comment.
+# Each line is a path pattern followed by its owners; the last matching pattern wins.
+*                    @{{OWNER_OR_TEAM}}
+/.github/workflows/  @{{OWNER_OR_TEAM}}
+/docs/adr/           @{{OWNER_OR_TEAM}}
