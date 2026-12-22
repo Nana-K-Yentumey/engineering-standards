@@ -220,6 +220,26 @@ class SharedDetectorsTest(unittest.TestCase):
         self.assertEqual(_shared.content_findings("a.py", handled), [])
 
 
+class SkillFileTest(unittest.TestCase):
+    # The Agent Skills specification recommends under 500 lines and 5,000 tokens, and Claude Code
+    # keeps only the first 5,000 tokens after compaction. At a cautious 3.5 characters per token:
+    MAX_BODY_CHARS = 17_500
+    MAX_BODY_LINES = 500
+
+    def setUp(self) -> None:
+        text = (SKILL_ROOT / "SKILL.md").read_text(encoding="utf-8")
+        self.body = text.split("---\n", 2)[2]
+
+    def test_body_stays_within_the_recommended_size(self) -> None:
+        self.assertLessEqual(len(self.body), self.MAX_BODY_CHARS)
+        self.assertLess(len(self.body.splitlines()), self.MAX_BODY_LINES)
+
+    def test_every_reference_guide_is_listed(self) -> None:
+        for guide in (SKILL_ROOT / "references").glob("*.md"):
+            with self.subTest(guide=guide.name):
+                self.assertIn(guide.name, self.body)
+
+
 class DocsTest(unittest.TestCase):
     def test_finds_links_outside_code(self) -> None:
         markdown = (
