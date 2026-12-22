@@ -62,6 +62,8 @@ python3 scripts/preflight.py                  # the staged diff; --worktree or -
 python3 scripts/repo_audit.py path/to/repo    # add --github with an authenticated gh CLI
 ```
 
+On Windows, use `python` or `py -3` if `python3` isn't found.
+
 Exit codes: `0` when there are no errors, `1` when there are (or warnings, with `--strict`),
 `2` when the script couldn't run, for example outside a git repository. `--json` prints findings
 for other tools.
