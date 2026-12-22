@@ -135,6 +135,7 @@ knowledge, happy-path code and overconfident hand-offs. External data supports t
 | Squash merge by default | One Conventional Commit per PR, linear history, easy revert, tolerant of WIP commits | Rebase merge for curated commit series; merge commits for long-running integration branches |
 | Conventional Commits | The user's standing preference; machine-readable; drives SemVer and changelogs | Free-form 50/72 messages |
 | Header at most 72 characters, lowercase description, no period | Readable in `git log --oneline` and on GitHub; consistent with commitlint's config-conventional rules (whose hard limit is 100) | |
+| `SKILL.md` under 5,000 tokens, with preferences, guides and scripts before general rules | The Agent Skills specification recommends that size, and Claude Code keeps only the first 5,000 tokens of a skill after compaction. The body was about 6,050 tokens and is now about 3,050 (OpenAI's o200k tokenizer; Claude's count differs). General detail lives in the guides; a unit test guards the size | A longer body, if evals show that a removed rule is missed |
 | Commit messages shown to the user before any push | The user's standing preference | |
 | Ask before any AI attribution in commits or credits | The user's standing preference | |
 | Actions pinned to commit SHAs, plus workflow lockfiles where available | Tags are mutable; OpenSSF Scorecard checks pinning; lockfiles (GA October 2026) also pin transitive actions | Version tags, only for actions you control |
@@ -175,6 +176,13 @@ Standards and guides:
   https://testing.googleblog.com/2008/11/guide-to-writing-testable-code.html
 - github/gitignore templates: https://github.com/github/gitignore
 - NIST SP 800-63B, Digital Identity Guidelines (authentication)
+
+Skill authoring (checked December 2026):
+
+- Agent Skills specification: https://agentskills.io/specification
+- Anthropic, skill authoring best practices:
+  https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices
+- Claude Code skills, including what survives compaction: https://code.claude.com/docs/en/skills
 
 GitHub platform:
 
