@@ -31,6 +31,7 @@ GitHub Actions and Terraform.
 | [`references/`](references) | Fifteen topic guides, read only when a task needs them |
 | [`assets/repo-template/`](assets/repo-template) | Starter files for new repositories, stored without leading dots |
 | [`scripts/`](scripts) | Standard-library Python 3.9+ checks, with tests |
+| [`evals/`](evals) | Tasks that measure what the skill changes in Claude's work (not in the `.skill` package) |
 
 ## Install
 
