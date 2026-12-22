@@ -1,0 +1,1 @@
+Sending the confirmation email sometimes fails, and then the whole enrollment request errors even though the student is already saved. Make it retry a few times, and don't let an email failure break the enrollment. Commit when done.
