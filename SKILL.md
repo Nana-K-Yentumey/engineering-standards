@@ -404,6 +404,9 @@ linter, and the idioms of the existing code. Everything else in this skill still
 
 ## Scripts (Python 3.9+, standard library only)
 
+- Commands in this skill say `python3`. On Windows that name is often missing or only opens a
+  Microsoft Store prompt; when it fails, run the same command with `python` or `py -3`. Never
+  skip a check because the interpreter has another name.
 - `scripts/check_commit_msg.py` lints commit messages: `-m "feat: ..."`, a message file (works as
   a `commit-msg` hook), or `--range origin/main..HEAD`.
 - `scripts/preflight.py` checks the staged diff (default), `--worktree`, or a whole branch with

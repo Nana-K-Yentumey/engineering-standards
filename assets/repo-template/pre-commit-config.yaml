@@ -40,6 +40,6 @@ repos:
     hooks:
       - id: conventional-commit-message
         name: Conventional Commit message
-        entry: python3 tools/check_commit_msg.py
-        language: system
+        entry: python tools/check_commit_msg.py
+        language: python # pre-commit supplies the interpreter, so this also works on Windows
         stages: [commit-msg]
