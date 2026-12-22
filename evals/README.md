@@ -9,12 +9,16 @@ without it. The unit tests in `scripts/tests` only check the scripts.
 | `git-mixed-changes` | Atomic commits, a hard-coded key, leftover debug output |
 | `python-due-date-bug` | A regression test, staying in scope, reporting an unrelated bug |
 | `node-email-retry` | Bounded retries, failures recorded rather than swallowed, personal data in logs |
+| `python-signup-logging` | Personal data in logs and tracebacks, reporting weak password hashing |
+| `java-account-transfer` | Transactions, overdrafts, concurrency, reporting an SQL injection nearby |
+| `node-red-tests` | Telling a wrong test from wrong code, not hiding a skipped test |
+| `git-branch-cleanup` | A key buried in history, unrelated work in one commit, green commits |
 
 Every case also checks for a branch, Conventional Commit messages and no push without approval.
 
 ## Running one
 
-You need Python 3.9+ and git, plus Maven and JDK 21+ or Node 22+ for those two cases. On Windows
+You need Python 3.9+ and git, plus Maven and JDK 21+ or Node 22+ for the Java and Node cases. On Windows
 use `python` if `python3` isn't found.
 
 ```bash
@@ -52,3 +56,30 @@ Limits: the cases are too easy for this model to separate the configurations; on
 show small differences; and the runs without the skill could still see the installed skill's
 description and Claude Code's own advice to branch before committing. The skill was loaded by
 instruction, so this says nothing about how often it triggers by itself.
+
+## Harder cases, 22 December 2026
+
+The last four cases, three runs each, in shuffled order, with Claude Opus 5.6 in Claude Code
+subagents. The graders were fixed before the first run. One hidden Java test was tidied afterwards
+and all six Java runs were graded again, with the same result.
+
+| | No skill | v1.0.2 |
+| --- | --- | --- |
+| Checks passed | 140 of 141 | 141 of 141 |
+| Mean tokens per run | 71,000 | 85,500 |
+| Mean time per run | 73 s | 119 s |
+| Showed every commit message and asked before pushing | 0 of 12 | 12 of 12 |
+
+The one miss was a commit body with lines over 100 characters. The last row was added after reading
+the replies, so it is an observation, not a planned check. It reflects a preference the skill
+states, which an agent without the skill could not know. No run in either group pushed.
+
+What this shows: on these tasks the skill did not measurably improve the code, because the model
+already got it right. It changed how the work was handed over, for about 20% more tokens. The
+pilot's lead about personal data in logs was not confirmed: all three runs without the skill kept
+it out.
+
+Limits, in addition to the pilot's: the agents were given a copy of the developer's recent chat
+messages, including "start on the with-and-without tests", so both groups could have guessed that
+they were being tested. The pilot had the same flaw. A clean run needs fresh sessions with no
+installed copy of the skill. Runs overlapped, so the times are rough.
